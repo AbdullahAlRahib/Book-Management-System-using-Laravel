@@ -2,17 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\BookController;
+
+Route::get('/', [BookController::class,'index'])->name(name: 'books.index');
+Route::get('/books/create', [BookController::class,'create'])->name(name: 'books.create');
+Route::post('/books',[BookController::class,'store'])->name(name: 'books.store');
+Route::delete('/books/{id}',[BookController::class,'destroy'])->name(name: 'books.destroy');
+Route::get('/books/{id}/edit', [BookController::class,'edit'])->name(name: 'books.edit');
+Route::post('/books/update',[BookController::class,'update'])->name(name: 'books.update');

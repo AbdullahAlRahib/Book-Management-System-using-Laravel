@@ -1,16 +1,60 @@
 @extends('layout')
 
 @section('page-content')
+<p><a href="{{ route('books.index') }}">Back</a></p>
     <legend>New Book</legend>
-    <form method="" action="#">
+    <form method="post" action="{{ route('books.store') }}">
+        @csrf
         <div class="form-group">
-            <label for="title" class="col-sm-2 control-label">Title </label>
+            <label for="title" class="col-sm-2 control-label">Title</label>
             <div class="col-sm-10">
-                <input type="text" class="form-control is-invalid " value="" id="title" name="title"
-                       placeholder="Name">
-                <div class="invalid-feedback">Error message</div>
+                <input type="text" class="form-control" value="{{ old('title') }}" id="title" name="title" placeholder="Book title">
+                <div>{{ $errors->first('title') }}</div>
             </div>
         </div>
+        <div class="form-group">
+            <label for="author" class="col-sm-2 control-label">Author</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" value="{{ old('author') }}" id="author" name="author" placeholder="Author Name">
+                <div>{{ $errors->first('author') }}</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="short_description" class="col-sm-2 control-label">Short Description</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" value="{{ old('short_description') }}" id="short_description" name="short_description" placeholder="Write short description">
+                <div>{{ $errors->first('short_description') }}</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="isbn" class="col-sm-2 control-label">ISBN</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" value="{{ old('isbn') }}" id="isbn" name="isbn" placeholder="Enter ISBN">
+                <div>{{ $errors->first('isbn') }}</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="stock" class="col-sm-2 control-label">Stock</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" value="{{ old('stock') }}" id="stock" name="stock" placeholder="Enter no of Stock">
+                <div>{{ $errors->first('stock') }}</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="price" class="col-sm-2 control-label">Price</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" value="{{ old('price') }}" id="price" name="price" placeholder="Enter price">
+                <div>{{ $errors->first('price') }}</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="publication_year" class="col-sm-2 control-label">Publication Year</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" value="{{ old('publication_year') }}" id="publication_year" name="publication_year" placeholder="Enter publication_year">
+                <div>{{ $errors->first('publication_year') }}</div>
+            </div>
+        </div>
+
 
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
